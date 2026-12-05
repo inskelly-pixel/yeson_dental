@@ -1,8 +1,1 @@
-{
-  "cleanUrls": true,
-  "trailingSlash": false,
-  "routes": [
-    { "src": "/", "dest": "/index.html" },
-    { "src": "/about", "dest": "/about.html" }
-  ]
-}
+{"cleanUrls": true,"trailingSlash": false,"routes":[{"src":"/","dest":"/index.html"},{"src":"/about","dest":"/about.html"}]}

@@ -153,6 +153,61 @@
 
     /* TEXT FADE */
     #heroTextWrap{transition:opacity 0.5s ease;}
+
+    /* MOBILE */
+    @media (max-width:768px){
+      body{font-size:14px;}
+      .nav{padding:0 16px;height:56px;}
+      .nav-links{display:none;}
+      .nav-cta{padding:8px 14px;font-size:12px;}
+      .hero{grid-template-columns:1fr;min-height:0;}
+      .hero-left{padding:36px 22px 32px;}
+      .hero-left h1{font-size:25px;word-break:keep-all;}
+      .hero-left p{max-width:none;font-size:14px;margin-bottom:24px;word-break:keep-all;}
+      .hero-btns{flex-wrap:wrap;}
+      .hero-right{height:300px !important;min-height:300px;}
+      .hero-right .slide{height:300px !important;}
+      .slider-btn{width:34px;height:34px;}
+      .stats{grid-template-columns:repeat(2,1fr);}
+      .stat-item{padding:20px 0;border-bottom:1px solid #e0d5f0;}
+      .stat-item:nth-child(2n){border-right:none;}
+      .stat-item:nth-last-child(-n+2){border-bottom:none;}
+      .stat-num{font-size:22px;}
+      .section-title{margin-bottom:28px;}
+      .section-title h2{font-size:24px;word-break:keep-all;}
+      .section-title p{font-size:14px;}
+      .treatments{padding:48px 20px;}
+      .treat-grid{grid-template-columns:repeat(2,1fr);gap:10px;}
+      .treat-body{padding:14px 12px;}
+      .treat-body h3{font-size:15px;}
+      .about{grid-template-columns:1fr;}
+      .about-img-area{min-height:0 !important;}
+      .about-slide img{max-height:380px;}
+      .about-content{padding:40px 22px;}
+      .about-content h2{font-size:23px;word-break:keep-all;}
+      .about-content p{word-break:keep-all;}
+      .features{padding:48px 20px;}
+      .feat-grid{grid-template-columns:1fr;gap:18px;}
+      .feat-img{height:300px;}
+      .feat-body h3{font-size:18px;}
+      .cta-banner{flex-direction:column;align-items:flex-start;gap:20px;padding:40px 22px;}
+      .cta-banner h2{font-size:21px;word-break:keep-all;}
+      .cta-btn{width:100%;}
+      .notice{margin-top:24px;}
+      .notice-img-wrap{height:220px;}
+      .notice-bottom{padding:28px 20px 48px;}
+      .notice-grid{grid-template-columns:1fr;gap:12px;}
+      .footer{grid-template-columns:1fr;gap:28px;padding:36px 22px;}
+      .footer-links{grid-template-columns:repeat(2,1fr);}
+      .footer-bottom{padding:16px 22px;flex-direction:column;gap:6px;text-align:center;}
+      .modal-box{width:calc(100% - 40px);padding:32px 22px;}
+    }
+    @media (max-width:420px){
+      .hero-left h1{font-size:22px;}
+      .hero-right,.hero-right .slide{height:260px !important;min-height:260px;}
+      .logo-text{font-size:14px;}
+      .treat-img{height:110px;}
+    }
   </style>
 </head>
 <body>
@@ -213,7 +268,7 @@
           <div class="slide-label">정성스러운 진료</div>
         </div>
         <div class="slide">
-          <img src="https://res.cloudinary.com/dy9kxmf9g/image/upload/v1777730798/IMG_3277_mx4vxt.heic" alt="정성스러운 진료">
+          <img src="https://res.cloudinary.com/dy9kxmf9g/image/upload/v1777738396/IMG_3445_af7ih9.jpg" alt="정성스러운 진료">
           <div class="slide-label">정성스러운 진료</div>
         </div>
         <div class="slide">
@@ -229,7 +284,7 @@
           <div class="slide-label">예손치과의원</div>
         </div>
         <div class="slide">
-          <img src="https://res.cloudinary.com/dy9kxmf9g/image/upload/v1777739738/ChatGPT_Image_2026%EB%85%84_5%EC%9B%94_3%EC%9D%BC_%EC%98%A4%EC%A0%84_01_35_10_qqqski.png" alt="정성스러운 진료">
+          <img src="https://res.cloudinary.com/dy9kxmf9g/image/upload/v1777729753/KakaoTalk_Photo_2026-05-02-17-20-21_026_oovd0u.jpg" alt="정성스러운 진료">
           <div class="slide-label">정성스러운 진료</div>
         </div>
         <div class="slide">
@@ -453,15 +508,21 @@
     function syncHeights() {
       const heroLeft = document.querySelector('.hero-left');
       const heroRight = document.querySelector('.hero-right');
+      const mobile = window.innerWidth <= 768;
       if (heroLeft && heroRight) {
-        const h = heroLeft.offsetHeight;
-        heroRight.style.height = h + 'px';
-        document.querySelectorAll('#heroTrack .slide').forEach(el => el.style.height = h + 'px');
+        if (mobile) {
+          heroRight.style.height = '';
+          document.querySelectorAll('#heroTrack .slide').forEach(el => el.style.height = '');
+        } else {
+          const h = heroLeft.offsetHeight;
+          heroRight.style.height = h + 'px';
+          document.querySelectorAll('#heroTrack .slide').forEach(el => el.style.height = h + 'px');
+        }
       }
       const aboutContent = document.querySelector('.about-content');
       const aboutImgArea = document.querySelector('.about-img-area');
       if (aboutContent && aboutImgArea) {
-        aboutImgArea.style.minHeight = aboutContent.offsetHeight + 'px';
+        aboutImgArea.style.minHeight = mobile ? '' : aboutContent.offsetHeight + 'px';
       }
     }
     window.addEventListener('load', syncHeights);

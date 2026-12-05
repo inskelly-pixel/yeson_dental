@@ -130,6 +130,43 @@
     .modal-btn-tel{display:flex;align-items:center;gap:14px;background:#5B3FA6;color:#fff;text-decoration:none;padding:16px 20px;border-radius:10px;font-weight:600;font-size:14px;}
     .modal-btn-label{margin-left:auto;font-size:12px;opacity:0.85;}
     .modal-time{text-align:center;font-size:11px;color:#bbb;margin-top:16px;}
+
+    /* MOBILE */
+    @media (max-width:768px){
+      .nav{padding:0 16px;height:56px;}
+      .nav-links{display:none;}
+      .nav-cta{padding:8px 14px;font-size:12px;}
+      .page-hero{height:280px;}
+      .page-hero-overlay{padding:0 22px;}
+      .page-hero-overlay h1{font-size:28px;word-break:keep-all;}
+      .page-hero-overlay p{font-size:13px;word-break:keep-all;}
+      .stats{grid-template-columns:repeat(2,1fr);}
+      .stat-item{padding:20px 0;border-bottom:1px solid #e0d5f0;}
+      .stat-item:nth-child(2n){border-right:none;}
+      .stat-item:nth-last-child(-n+2){border-bottom:none;}
+      .stat-num{font-size:22px;}
+      .greeting{grid-template-columns:1fr;}
+      .greeting-img{min-height:0;}
+      .greeting-img img{max-height:420px;}
+      .greeting-content{padding:40px 22px;}
+      .greeting-content h2{font-size:24px;word-break:keep-all;}
+      .greeting-quote{font-size:15px;}
+      .career,.awards,.philosophy,.gallery{padding:48px 22px;}
+      .career-header,.awards-header,.philosophy-header,.gallery-header{margin-bottom:28px;}
+      .career-header h2,.awards-header h2,.philosophy-header h2,.gallery-header h2{font-size:24px;}
+      .career-grid,.awards-grid,.phil-grid{grid-template-columns:1fr;gap:24px;}
+      .awards-grid,.phil-grid{gap:14px;}
+      .phil-card{padding:28px 22px;}
+      .phil-num{font-size:38px;margin-bottom:10px;}
+      .gallery-grid{grid-template-columns:repeat(2,1fr);gap:8px;}
+      .cta-banner{flex-direction:column;align-items:flex-start;gap:20px;padding:40px 22px;}
+      .cta-banner h2{font-size:21px;word-break:keep-all;}
+      .cta-btn{width:100%;}
+      .footer{grid-template-columns:1fr;gap:28px;padding:36px 22px;}
+      .footer-links{grid-template-columns:repeat(2,1fr);}
+      .footer-bottom{padding:16px 22px;flex-direction:column;gap:6px;text-align:center;}
+      .modal-box{width:calc(100% - 40px);padding:32px 22px;}
+    }
   </style>
 </head>
 <body>
